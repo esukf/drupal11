@@ -1,0 +1,36 @@
+{% stories card with { title: 'my_theme/components/card' } %}
+  {% story html_only with {
+    name: '1. html card'
+  } %}
+  <div class="mycard">
+    <div class="mytitle">This is a title</div>
+    <div class="mybody">This is the body</div>
+  </div>
+  <input data-drupal-selector="edit-settings-label" type="text" id="edit-settings-label" name="settings[label]" value="Page title" size="60" maxlength="255" class="form-text required form-element form-element--type-text form-element--api-textfield machine-name-source" required="required" data-once="machine-name">
+  {% endstory %}
+
+  {% story use_card with {
+    name: '2. use card component',
+    args: {
+      title: 'title of button',
+      label: 'submit'
+    }
+  } %}
+    {% embed 'my_theme:card' with { title: title, label: label } only %}
+      {% block content %}
+        {{ include('comp:button', {label: label}) }}
+      {% endblock %}
+    {% endembed %}
+  {% endstory %}
+
+  {% story use_button with {
+    name: '3. use button component',
+    args: {
+      label: 'this is label from stories'
+    }
+  } %}
+    {{ include('comp:button', {label: label}) }}
+  {% endstory %}
+
+{% endstories %}
+

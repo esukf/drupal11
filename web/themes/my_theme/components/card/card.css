@@ -1,0 +1,9 @@
+[data-component-id="my_theme:card"] {
+  .mytitle {
+    color: green;
+  }
+
+  .mybody {
+    color: red;
+  }
+}
